@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app" id="app">
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('main.index') }}" aria-label="PhôsGraphe, página inicial">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 3a13 13 0 0 1 0 26z" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">PhôsGraphe</span>
+    </a>
+    <button class="btn btn-ghost" id="btn-new" type="button" hidden>Nova foto</button>
+  </header>
+
+  <main class="workspace">
+    <section class="stage" id="stage" aria-label="Área da foto">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0">
+        <h1>Escreva com luz.</h1>
+        <p>Ajuste cor, contraste e nitidez da sua foto e baixe em JPEG. Tudo acontece no seu aparelho: a foto não é enviada a nenhum servidor.</p>
+        <span class="btn btn-primary">Escolher foto</span>
+        <small>Ou arraste uma imagem para cá. Aceita JPEG, PNG e WebP.</small>
+      </div>
+      <input type="file" id="file" accept="image/*" hidden>
+
+      <div class="canvas-wrap" id="canvas-wrap" hidden>
+        <canvas id="canvas"></canvas>
+        <button class="btn btn-chip compare" id="btn-compare" type="button">Segure para ver o original</button>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Ajustes">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="tab-body" id="tab-body"></div>
+      <div class="actions">
+        <label class="quality" for="quality">
+          <span>Qualidade do JPEG</span>
+          <output id="q-out">90%</output>
+          <input type="range" id="quality" min="50" max="100" value="90">
+        </label>
+        <button class="btn btn-ghost" id="btn-reset" type="button" disabled>Redefinir</button>
+        <button class="btn btn-primary" id="btn-download" type="button" disabled>Baixar JPEG</button>
+      </div>
+    </aside>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% endblock %}
