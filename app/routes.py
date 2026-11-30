@@ -1,13 +1,13 @@
 from flask import Blueprint, jsonify, render_template
 
-bp = Blueprint("main", __name__)
+app = Blueprint("main", __name__)
 
 
-@bp.route("/")
+@app.route("/")
 def index():
     return render_template("index.html")
 
 
-@bp.route("/health")
+@app.route("/health")
 def health():
     return jsonify(status="ok", app="PhôsGraphe")
